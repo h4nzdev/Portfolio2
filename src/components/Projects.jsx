@@ -137,17 +137,18 @@ const Projects = () => {
       id: 6,
       title: "RestPet",
       description:
-        "Chat app with AI integration and natural language processing.",
+        "Pet burial booking system with scheduling and management features.",
       longDescription:
-        "An intelligent chat application powered by AI with natural language processing capabilities. Features smart responses, conversation history, multi-language support, and integration with various AI models for enhanced user experience.",
+        "A web-based pet burial booking system that allows pet owners to reserve burial services for their beloved pets. The platform includes booking management, service selection, scheduling, customer records, and an admin dashboard to monitor reservations. Designed to provide a simple and respectful process during difficult times.",
       images: [petrest1, petrest2, petrest3],
-      tech: ["Laravel", "HTML/CSS", "BootStrap", "MYSQL"],
+      tech: ["Laravel", "HTML/CSS", "Bootstrap", "MySQL"],
       link: "#",
       github: "https://github.com/h4nzdev/RestPet",
       category: "Full Stack",
       featured: false,
       device: "desktop",
-    },
+    }
+
   ];
 
   const floatingTechIcons = [
@@ -327,9 +328,8 @@ const ProjectShowcase = ({ project, index, isInView, layout }) => {
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
       transition={{ duration: 0.8, delay: index * 0.2 }}
-      className={`flex flex-col lg:flex-row items-center gap-8 lg:gap-12   ${
-        layout === "image-right" ? "lg:flex-row-reverse" : ""
-      }`}
+      className={`flex flex-col lg:flex-row items-center gap-8 lg:gap-12   ${layout === "image-right" ? "lg:flex-row-reverse" : ""
+        }`}
     >
       {/* Image/Visual Section - 60% width */}
       <div className="lg:w-3/5 w-full">
@@ -342,15 +342,13 @@ const ProjectShowcase = ({ project, index, isInView, layout }) => {
         >
           {/* Device Frame */}
           <div
-            className={`relative ${
-              project.device === "mobile" ? "max-w-sm mx-auto" : "w-full"
-            }`}
+            className={`relative ${project.device === "mobile" ? "max-w-sm mx-auto" : "w-full"
+              }`}
           >
             {/* Device Mockup */}
             <div
-              className={`relative ${
-                project.device === "mobile" ? "p-4" : "p-0"
-              }`}
+              className={`relative ${project.device === "mobile" ? "p-4" : "p-0"
+                }`}
             >
               {project.device === "mobile" && (
                 <div className="absolute inset-0 border-8 border-slate-600 rounded-[2rem] pointer-events-none z-10" />
@@ -386,9 +384,8 @@ const ProjectShowcase = ({ project, index, isInView, layout }) => {
                       // Actual image
                       <img
                         src={project.images[currentImageIndex]}
-                        alt={`${project.title} screenshot ${
-                          currentImageIndex + 1
-                        }`}
+                        alt={`${project.title} screenshot ${currentImageIndex + 1
+                          }`}
                         className="w-full h-full object-cover"
                       />
                     )}
@@ -429,11 +426,10 @@ const ProjectShowcase = ({ project, index, isInView, layout }) => {
                         <button
                           key={idx}
                           onClick={() => setCurrentImageIndex(idx)}
-                          className={`w-2 h-2 rounded-full transition-all ${
-                            idx === currentImageIndex
+                          className={`w-2 h-2 rounded-full transition-all ${idx === currentImageIndex
                               ? "bg-white scale-125"
                               : "bg-white/50 hover:bg-white/70"
-                          }`}
+                            }`}
                         />
                       ))}
                     </motion.div>

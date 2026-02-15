@@ -15,7 +15,7 @@ const Footer = () => {
     {
       name: "Facebook",
       icon: <Facebook className="w-5 h-5" />,
-      url: "https://facebook.com/yourprofile",
+      url: "https://web.facebook.com/h4nz.dev",
       color: "hover:text-blue-500",
       bgColor: "hover:bg-blue-500/10",
     },
@@ -33,43 +33,51 @@ const Footer = () => {
           <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07z" />
         </svg>
       ),
-      url: "https://tiktok.com/@yourprofile",
+      url: "https://www.tiktok.com/@h4nz.dev",
       color: "hover:text-black dark:hover:text-white",
       bgColor: "hover:bg-black/10 dark:hover:bg-white/10",
     },
     {
       name: "GitHub",
       icon: <Github className="w-5 h-5" />,
-      url: "https://github.com/yourusername",
+      url: "https://github.com/h4nzdev",
       color: "hover:text-gray-700 dark:hover:text-gray-300",
       bgColor: "hover:bg-gray-500/10",
     },
     {
       name: "LinkedIn",
       icon: <Linkedin className="w-5 h-5" />,
-      url: "https://linkedin.com/in/yourprofile",
+      url: "https://www.linkedin.com/in/hanz-christian-angelo-g-magbal-685206361/",
       color: "hover:text-blue-600",
       bgColor: "hover:bg-blue-600/10",
     },
     {
       name: "Email",
       icon: <Mail className="w-5 h-5" />,
-      url: "mailto:your.email@example.com",
+      url: "mailto:hanzhmagbal@gmail.com",
       color: "hover:text-red-500",
       bgColor: "hover:bg-red-500/10",
     },
   ];
 
   const quickLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About", href: "#about" },
-    { name: "Projects", href: "#projects" },
-    { name: "Certificates", href: "#certificates" },
-    { name: "Contact", href: "#contact" },
+    { name: "Home", id: "hero" },
+    { name: "Tech Stack", id: "techstack" },
+    { name: "Projects", id: "projects" },
+    { name: "Certificates", id: "certificates" },
+    { name: "Education", id: "education" },
+    { name: "Contact", id: "contact" },
   ];
 
+  const scrollToSection = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <footer className="bg-slate-900 text-white py-12 border-t border-slate-800">
+    <footer id="contact" className="bg-slate-900 text-white py-12 border-t border-slate-800">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand Section */}
@@ -124,13 +132,13 @@ const Footer = () => {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
                 >
-                  <a
-                    href={link.href}
+                  <button
+                    onClick={() => scrollToSection(link.id)}
                     className="text-slate-400 hover:text-cyan-400 transition-colors duration-300 flex items-center justify-center md:justify-start gap-2 group"
                   >
                     <span className="w-2 h-2 bg-cyan-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                     {link.name}
-                  </a>
+                  </button>
                 </motion.li>
               ))}
             </ul>
